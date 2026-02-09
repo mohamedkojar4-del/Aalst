@@ -1,0 +1,81 @@
+/* مبدأ Mobile First: إعدادات الهاتف أولاً */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* خط خارجي */
+    line-height: 1.6;
+}
+
+header {
+    height: 300px;
+    background-image: url('https://via.placeholder.com/1200x300'); /* صورة الخلفية للمدينة */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.container {
+    display: flex;
+    flex-direction: column; /* عمودي في الموبايل */
+}
+
+.left-section {
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+.right-section {
+    padding: 20px;
+    background-color: #e0e0e0; /* لون خلفية مختلف */
+}
+
+article {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+article img {
+    width: 80px;
+    height: 80px;
+    margin-left: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+}
+
+/* استخدام Media Query للشاشات الكبيرة (Desktop) */
+@media (min-width: 768px) {
+    .container {
+        display: grid;
+        grid-template-columns: repeat(11, 11fr); /* نظام 11 عمود (2+9) كما طلب */
+    }
+
+    .left-section {
+        grid-column: span 2; /* تأخذ عمودين */
+    }
+
+    .right-section {
+        grid-column: span 9; /* تأخذ 9 أعمدة */
+    }
+
+    .facts-list {
+        display: block;
+    }
+}
